@@ -9,6 +9,7 @@ class DynamicArray
 	int size;
 public:
 	DynamicArray();
+	DynamicArray(int s);
 	void Output();
 	~DynamicArray();
 	T operator[](int index);
@@ -26,7 +27,10 @@ public:
 		size = s;
 	}
 	void Input();
-	void GetIndex(int index);
+	T GetIndex(int index);
+	DynamicArray<T> operator++(int);
+	DynamicArray<T> operator--(int);
+	T SetIndex(int index, T newValue);
 };
 template<class T>DynamicArray<T>::DynamicArray()
 {
@@ -37,13 +41,19 @@ template<class T>DynamicArray<T>::DynamicArray()
 		mas[i] = rand() % 100 * 1.2;
 	}
 }
+template<class T>
+inline DynamicArray<T>::DynamicArray(int s)
+{
+	size = s;
+	mas = new T[size];
+}
 template<class T>void DynamicArray<T>::Output()
 {
 	for (int i = 0; i < size; i++)
 	{
 		cout << mas[i] << "\t";
 	}
-	cout << endl << endl;
+	cout << endl;
 }
 template<class T>DynamicArray<T>::~DynamicArray()
 {
@@ -67,10 +77,52 @@ void DynamicArray<T>::Input()
 }
 
 template<class T>
-void DynamicArray<T>::GetIndex(int index)
+T DynamicArray<T>::GetIndex(int index)
 {
 	return mas[index];
 }
+
+template<class T>
+inline DynamicArray<T> DynamicArray<T>::operator++(int)
+{
+	DynamicArray<T> temp = *this;
+	int newSize = size + 1;
+	T* newMas = new T[newSize];
+	for (size_t i = 0; i < size; i++)
+	{
+		newMas[i] = mas[i];
+	}
+	newMas[size] = rand() % 100 * 1.2;
+	mas = newMas;
+	size = newSize;
+	return temp;
+}
+
+template<class T>
+inline DynamicArray<T> DynamicArray<T>::operator--(int)
+{
+	DynamicArray<T> temp = *this;
+	int newSize = size - 1;
+	T* newMas = new T[newSize];
+	for (size_t i = 0; i < size - 1; i++)
+	{
+		newMas[i] = mas[i];
+	}
+	mas = newMas;
+	size = newSize;
+	return temp;
+}
+
+template<class T>
+inline T DynamicArray<T>::SetIndex(int index, T newValue)
+{
+	if (index >= 0 && index <= size)
+	{
+		return mas[index] = newValue;
+	}
+}
+
+
 
 template<class T>
 ostream& operator<<(ostream& os, DynamicArray<T>& obj)
@@ -83,8 +135,3 @@ ostream& operator<<(ostream& os, DynamicArray<T>& obj)
 	return os;
 }
 
-template<class T>
-DynamicArray<T> operator++(DynamicArray<T>& obj)
-{
-	
-}
